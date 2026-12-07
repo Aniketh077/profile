@@ -79,6 +79,31 @@ img, svg { max-width: 100%; }
 }
 
 .wrap { width: min(1120px, calc(100% - 8vw)); margin: 0 auto; }
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero, .strip { position: relative; z-index: 1; }
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.22), rgba(255, 106, 0, 0.05) 42%, transparent 68%);
+  mix-blend-mode: screen;
+  transition: opacity 0.35s ease;
+}
+.cursor-glow.on { opacity: 1; }
 .stage {
   min-height: calc(100vh - 7.6rem);
   min-height: calc(100svh - 7.6rem);
@@ -139,6 +164,31 @@ h1 {
   letter-spacing: -0.04em;
 }
 h1 em { font-style: italic; color: var(--orange); }
+.hero h1 { perspective: 600px; }
+html.motion .hero h1:not(.split) { opacity: 0; }
+html.motion .hero h1.split .word { display: inline-block; }
+html.motion .hero h1.split .ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(70%) rotateX(55deg);
+  animation: letter 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--d);
+}
+html.motion .hero h1.split em .ch {
+  background: linear-gradient(100deg, #ff6a00 20%, #ffe4cc 48%, #ff6a00 76%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation-name: letter, sheen;
+  animation-duration: 0.72s, 3.6s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1), linear;
+  animation-fill-mode: forwards, none;
+  animation-iteration-count: 1, infinite;
+  animation-delay: var(--d), 0.8s;
+}
+@keyframes letter { to { opacity: 1; transform: none; } }
+@keyframes sheen { to { background-position: -120% 0; } }
 h2 {
   margin: 0.15rem 0 0.55rem;
   font-family: var(--serif);
@@ -199,13 +249,18 @@ h2 {
 .facts a, .facts strong a { color: var(--ink); text-decoration: none; }
 .facts small { color: var(--muted); }
 
-.strip { overflow: hidden; border-block: 1px solid var(--line); }
+.strip {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
 .track {
   display: flex;
   gap: 1.6rem;
   width: max-content;
   padding: 0.8rem 0;
-  animation: drift 32s linear infinite;
+  animation: drift 22s linear infinite;
   color: var(--muted);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -372,6 +427,24 @@ footer {
 footer a { color: var(--ink); }
 
 .reveal { opacity: 0; transform: translateY(16px); animation: rise 0.7s ease forwards; }
+html.motion .reveal {
+  opacity: 0;
+  transform: translate3d(0, 42px, 0) scale(0.97);
+  animation: none;
+}
+html.motion .reveal.in {
+  animation: rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+html.motion .logo-tile.pop {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) rotateX(14deg);
+  animation: none;
+}
+html.motion .logo-tile.pop.in {
+  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
 @keyframes rise { to { opacity: 1; transform: none; } }
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
@@ -434,6 +507,10 @@ footer a { color: var(--ink); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html.motion .reveal,
+  html.motion .hero h1:not(.split),
+  html.motion .hero h1.split .ch,
+  html.motion .logo-tile.pop,
   .reveal, .track, .card { animation: none; opacity: 1; transform: none; }
   .stage::before, .stage::after { animation: none; }
   .card:hover, .focus article:hover, .skill-grid article:hover, .timeline article:hover, .logo-tile:hover, .school li:hover, .reach a:hover { transform: none; }
