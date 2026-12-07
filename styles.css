@@ -255,6 +255,7 @@ h2 {
 .github-note a, .fine a, .plain a, .lede a, .project-copy a:not(.btn) { color: var(--orange); }
 .school { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
 .school li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.7rem; }
+.school li.degree { grid-template-columns: 1fr; }
 .school span { font-family: var(--serif); color: var(--orange); font-size: 1.15rem; }
 .skill-grid article { padding: 1rem 1.1rem; }
 .skill-grid p { margin: 0.35rem 0 0; }
