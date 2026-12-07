@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Zix — Aniketh Vadthya</title>
-    <meta name="description" content="Zix is an AI messaging assistant. The public website is www.zix.today." />
+    <meta name="description" content="Zix is a live WhatsApp agent for India. The public website is www.zix.today." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;1,9..144,560&family=Outfit:wght@380;520;640&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.css?v=16" />
+    <link rel="stylesheet" href="../styles.css?v=17" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -22,6 +22,7 @@
         <a href="../index.html#skills">Skills</a>
         <a href="../index.html#contact">Contact</a>
         <a href="https://github.com/Aniketh077" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/anikethvadthya" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </nav>
       <a class="nav-mail" href="mailto:aniketh0701@gmail.com">Email</a>
     </header>
@@ -30,8 +31,8 @@
       <p class="eyebrow">Independent project</p>
       <h1>Zix</h1>
       <div class="project-copy">
-        <p class="lede">Zix is an AI messaging assistant I am developing for natural-language conversations and personalized help with everyday tasks. A person talks to it in chat. The work stays in that conversation.</p>
-        <p class="tools">AI messaging, natural-language conversation, personalized assistance, and agent-style follow-up.</p>
+        <p class="lede">Zix is a live agentic WhatsApp assistant for India. Each phone number gets one private agent, with its own memory and browser context. The person talks to it in chat, and the work stays in that conversation.</p>
+        <p class="tools">TypeScript, WhatsApp Cloud API, Railway, webhooks, isolated memory, and 15 task skills. The live product is in beta with 30 users. The codebase is 14 packages and 97 test files.</p>
         <p class="site-link">Website: <a href="https://www.zix.today" target="_blank" rel="noopener noreferrer">www.zix.today</a></p>
         <div class="actions">
           <a class="btn" href="https://www.zix.today" target="_blank" rel="noopener noreferrer">Visit www.zix.today</a>
@@ -45,11 +46,13 @@
         </article>
         <article>
           <h2>How the product is structured</h2>
-          <p>The public site, <a href="https://www.zix.today" target="_blank" rel="noopener noreferrer">www.zix.today</a>, is the front door. It is for signing in and connecting the accounts a person already uses. After that, the conversation stays in chat.</p>
+          <p>The public site, <a href="https://www.zix.today" target="_blank" rel="noopener noreferrer">www.zix.today</a>, is the front door for sign-in. The daily work happens in WhatsApp. The service runs on Railway.</p>
           <ul>
-            <li>The website handles sign-in and account connections.</li>
-            <li>The chat thread is where the daily work happens.</li>
-            <li>Zix keeps context across messages, so the person does not start over each time.</li>
+            <li>TypeScript is the application language.</li>
+            <li>The WhatsApp Cloud API carries the conversation.</li>
+            <li>Webhooks bring events in, and login ties a person to their agent.</li>
+            <li>Each phone number has one private agent, with isolated memory and its own browser context.</li>
+            <li>Fifteen task skills sit on that agent.</li>
           </ul>
         </article>
         <article>

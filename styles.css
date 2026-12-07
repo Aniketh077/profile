@@ -83,6 +83,20 @@ img, svg { max-width: 100%; }
   min-height: calc(100svh - 7.6rem);
   display: flex;
   flex-direction: column;
+  position: relative;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: 8%;
+  top: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.28), transparent 68%);
+  filter: blur(8px);
+  transform: translateZ(0);
+  pointer-events: none;
 }
 .hero {
   flex: 1;
@@ -148,10 +162,15 @@ h2 {
 .btn:hover { transform: translateY(-2px); }
 
 .facts { display: grid; gap: 0.7rem; }
-.facts div, .timeline article, .skill-grid article, .hire, .focus article, .card {
-  background: var(--paper);
+.facts div, .timeline article, .skill-grid article, .hire, .focus article, .card, .logo-tile {
+  background: linear-gradient(165deg, #1b1b1b 0%, #121212 55%, #0e0e0e 100%);
   border: 1px solid var(--line);
   border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transform-style: preserve-3d;
+}
+.card, .focus article, .facts div, .timeline article, .logo-tile, .skill-grid article {
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
 .facts div { padding: 0.95rem 1rem; }
 .facts span, .tag, .when, .role { color: var(--orange); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -185,7 +204,28 @@ h2 {
 .timeline ul, .plain, .school, .project-copy ul { margin: 0; padding: 0 0 0.7rem 1.1rem; }
 .timeline li li + li, .project-copy li + li { margin-top: 0.35rem; }
 
+.cards, .focus, .facts, .timeline { perspective: 1200px; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+.logo-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 0.7rem;
+  margin: 0 0 1rem;
+  perspective: 1000px;
+}
+.logo-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 112px;
+  margin: 0;
+  padding: 0.85rem 0.4rem;
+}
+.logo-tile img { width: 42px; height: 42px; object-fit: contain; }
+.logo-tile img.ink { filter: brightness(0) invert(1); }
+.logo-tile figcaption { color: var(--muted); font-size: 0.78rem; text-align: center; }
 .card {
   display: flex;
   flex-direction: column;
@@ -195,7 +235,11 @@ h2 {
   color: inherit;
   min-height: 100%;
 }
-.card:hover { border-color: var(--orange); transform: translateY(-3px); }
+.card:hover, .focus article:hover, .skill-grid article:hover, .timeline article:hover, .logo-tile:hover {
+  border-color: var(--orange);
+  transform: translateY(-8px) rotateX(6deg) rotateY(-6deg);
+  box-shadow: 0 22px 36px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 106, 0, 0.28);
+}
 .card p { margin: 0.2rem 0 0; }
 .tag { margin: 0; }
 .open { margin-top: auto; padding-top: 0.9rem; color: var(--orange); font-weight: 640; font-size: 0.92rem; }
@@ -218,7 +262,7 @@ h2 {
 .plain li + li { margin-top: 0.4rem; }
 
 .hire { padding: 1.5rem; }
-.reach { grid-template-columns: repeat(4, 1fr); margin-top: 1rem; }
+.reach { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-top: 1rem; }
 .reach a {
   display: flex;
   flex-direction: column;
@@ -358,6 +402,7 @@ footer a { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal, .track, .card { animation: none; opacity: 1; transform: none; }
+  .card:hover, .focus article:hover, .skill-grid article:hover, .timeline article:hover, .logo-tile:hover { transform: none; }
   html { scroll-behavior: auto; }
 }
 
