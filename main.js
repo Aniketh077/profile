@@ -15,7 +15,7 @@ onScroll();
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (finePointer && !reduceMotion) {
-  document.querySelectorAll(".card, .focus article, .facts div, .logo-tile, .timeline article").forEach((el) => {
+  document.querySelectorAll(".card, .focus article, .facts div, .logo-tile, .timeline article, .school li, .reach a").forEach((el) => {
     el.addEventListener("pointermove", (event) => {
       const box = el.getBoundingClientRect();
       const x = (event.clientX - box.left) / box.width - 0.5;
